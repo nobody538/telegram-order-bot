@@ -1,51 +1,54 @@
-# PRD: Telegram-бот приёма заявок (MVP v1)
+# Telegram Order Bot
 
-## 1. Цель
-Бот принимает заявки от клиентов малого бизнеса по шагам,
-сохраняет их в локальную базу и уведомляет владельца о новой заявке.
+A bot for small businesses: collects client orders step by step,
+saves them to a database, and instantly notifies the owner of each new order.
 
-## 2. Пользователи
-- Клиент — пишет боту, оставляет заявку.
-- Владелец — получает уведомления, просматривает заявки.
+## Features
 
-## 3. Сценарий клиента (пошаговый диалог)
-1. Клиент отправляет /start.
-2. Бот приветствует и спрашивает ИМЯ.
-3. После ответа спрашивает УСЛУГУ.
-4. Затем спрашивает УДОБНОЕ ВРЕМЯ.
-5. Затем спрашивает ТЕЛЕФОН.
-6. Бот сохраняет заявку в базу.
-7. Бот отправляет уведомление владельцу.
-8. Бот благодарит клиента и сообщает, что с ним свяжутся.
+- Step-by-step client dialog: name → service → preferred time → phone
+- Stores all orders in a SQLite database
+- Instant notification to the owner on every new order
+- Command to view the latest orders (owner only)
+- Safe error handling to prevent data loss
 
-## 4. Команды владельца
-- /zayavki — показать последние 10 заявок из базы.
+## Tech Stack
 
-## 5. Данные (таблица requests)
-- id (integer, автоинкремент, первичный ключ)
-- name (text)
-- service (text)
-- time (text)
-- phone (text)
-- created_at (timestamp, время создания)
-- user_id (integer, telegram id клиента)
+- Python 3
+- python-telegram-bot
+- SQLite
+- python-dotenv (secret management via .env)
 
-## 6. Уведомление владельцу
-При новой заявке бот шлёт сообщение на OWNER_ID (мой telegram id)
-с полями: имя, услуга, время, телефон.
+## Installation
 
-## 7. Обработка ошибок
-- Если пользователь в середине диалога пишет /start — начать заново.
-- Если ввод пустой — попросить повторить, не переходить дальше.
-- Любые ошибки логировать в консоль, не роняя бота.
+1. Clone the repository:
 
-## 8. Технические требования
-- Python 3, библиотека python-telegram-bot (последняя версия).
-- База: SQLite, файл requests.db.
-- Токен бота и OWNER_ID хранить в файле .env, не в коде.
-- Состояние диалога вести через ConversationHandler.
+```
+git clone https://github.com/your-username/telegram-order-bot.git
+cd telegram-order-bot
+```
 
-## 9. Чего НЕ делаем в v1 (out of scope)
-- Нет оплаты, нет редактирования заявок, нет админ-панели.
-- Нет интеграции с Google-таблицами (это v2).
-- Нет мультиязычности.
+2. Install dependencies:
+
+```
+pip install -r requirements.txt
+```
+
+3. Create a `.env` file based on `.env.example` and fill in your values:
+
+```
+BOT_TOKEN=your_botfather_token
+OWNER_ID=your_telegram_id
+```
+
+4. Run the bot:
+
+```
+python bot.py
+```
+
+## Project Structure
+
+- `bot.py` — bot logic and client dialog flow
+- `database.py` — database operations (create, save, read orders)
+- `requirements.txt` — project dependencies
+- `.env.example` — template for environment variables
